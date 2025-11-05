@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Méthode 3 – ModelForm (Bootstrap 4)</title>
+  <!-- Bootstrap 4.6 CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N"
+    crossorigin="anonymous"
+  >
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <h1 class="mb-4">Formulaire de contact (Méthode 3 – ModelForm)</h1>
+
+    {% if success %}
+      <div class="alert alert-success">Enregistré avec succès ✅</div>
+    {% endif %}
+
+    <form method="post" class="card p-4 shadow-sm bg-white">
+      {% csrf_token %}
+      {% load crispy_forms_tags %}
+      {{ form|crispy }}
+      <button type="submit" class="btn btn-primary mt-3">Envoyer</button>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

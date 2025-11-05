@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Méthode 1 – Formulaire de contact</title>
+</head>
+<body>
+    <h1>Formulaire de contact (Méthode 1)</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <label>Prénom :</label><br>
+        <input type="text" name="firstname"><br><br>
+
+        <label>Nom :</label><br>
+        <input type="text" name="lastname"><br><br>
+
+        <label>Email :</label><br>
+        <input type="email" name="email"><br><br>
+
+        <label>Message :</label><br>
+        <textarea name="message" rows="5" cols="40"></textarea><br><br>
+
+        <input type="submit" value="Envoyer">
+    </form>
+
+    {% if success %}
+        <h3 style="color: green;">Formulaire envoyé avec succès !</h3>
+    {% endif %}
+</body>
+</html>
